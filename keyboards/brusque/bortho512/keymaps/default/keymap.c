@@ -13,7 +13,14 @@ enum custom_keycodes {
   QWERTY = SAFE_RANGE,
   LOWER,
   RAISE,
-  ADJUST
+  ADJUST,
+  // Unicode symbols via Alt+Numpad
+  DEG_SYM,  // ° Degree symbol
+  SUP_ONE,  // ¹ Superscript 1
+  SUP_TWO,  // ² Superscript 2  
+  SUP_THR,  // ³ Superscript 3
+  ORD_MAS,  // º Masculine ordinal
+  ORD_FEM   // ª Feminine ordinal
 };
 
 #define XLOWER TT(_LOWER)
@@ -65,19 +72,15 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 // |------+------+------+------+------+------+------+------+------+------+------+------|
 // |  Tab |  F5  |  F6  |  F7  |  F8  |   {  |   }  |   4  |   5  |   6  |   -  |   )  |
 // |------+------+------+------+------+-------------+------+------+------+------+------|
-// | Close|  F9  |  F10 |  F11 |  F12 |   \  |   |  |   1  |   2  |   3  |   +  | Enter|
+// | Close|  F9  |  F10 |  F11 |  F12 |      |      |   1  |   2  |   3  |   +  | Enter|
 // |------+------+------+------+------+------|------+------+------+------+------+------|
 // | Shift|   °  |   ¹  |   ²  |   ³  |   º  |   ª  |   0  |   ,  |   .  |   /  |   =  |
 // |------+------+------+------+------+------+------+------+------+------+------+------|
 // | RCtrl| RGUI | RAlt | Nlock| LOWER|  Del |  Ins | RAISE| Left | Down |  Up  | Right|
 // `-----------------------------------------------------------------------------------'
 // 
-#define DEG 0x00B0
-#define UNO 0x00B9
-#define DUE 0x00B2
-#define TRE 0x00B3
-#define MOR 0x00BA
-#define FOR 0x00AA
+// Unicode symbols - using Alt+Numpad method
+// These will be handled as macros in process_record_user
 
 
 [_LOWER] = LAYOUT(
@@ -86,11 +89,11 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 //,--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------.
      KC_TAB,   KC_F5,   KC_F6,   KC_F7,   KC_F8, KC_LCBR, KC_RCBR,   KC_P4,   KC_P5,   KC_P6, KC_PMNS,  KC_EQL,
 //,--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------.
-     ALT_F4,   KC_F9,  KC_F10,  KC_F11,  KC_F12, KC_BSLS, KC_PIPE,   KC_P1,   KC_P2,   KC_P3, KC_PPLS, XXXXXXX,
+     ALT_F4,   KC_F9,  KC_F10,  KC_F11,  KC_F12, XXXXXXX, XXXXXXX,   KC_P1,   KC_P2,   KC_P3, KC_PPLS, XXXXXXX,
 //,--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------.
-    KC_LSFT, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,   KC_P0, KC_COMM,  KC_DOT, KC_PSLS, KC_PENT,
+    KC_LSFT, DEG_SYM, SUP_ONE, SUP_TWO, SUP_THR, ORD_FEM, ORD_MAS,   KC_P0, KC_COMM,  KC_DOT, KC_PSLS, KC_PENT,
 //,--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------.
-    KC_RCTL, KC_RGUI, KC_RALT, KC_NUM, _______,  KC_DEL,  KC_INS, _______, KC_LEFT, KC_DOWN,   KC_UP, KC_RGHT 
+    KC_RCTL, KC_RGUI, KC_RALT,  KC_NUM, _______,  KC_DEL,  KC_INS, _______, KC_LEFT, KC_DOWN,   KC_UP, KC_RGHT 
 //`--------+--------+--------+--------+--------+-----------------+--------+--------+--------+--------+--------'
 ),
 
@@ -101,39 +104,39 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 //,--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------.
      KC_TAB,   KC_F5,   KC_F6,   KC_F7,   KC_F8, KC_LCBR, KC_RCBR,   KC_P4,   KC_P5,   KC_P6, KC_PMNS,  KC_EQL,
 //,--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------.
-     ALT_F4,   KC_F9,  KC_F10,  KC_F11,  KC_F12, KC_BSLS, KC_PIPE,   KC_P1,   KC_P2,   KC_P3, KC_PPLS, XXXXXXX,
+     ALT_F4,   KC_F9,  KC_F10,  KC_F11,  KC_F12, XXXXXXX, XXXXXXX,   KC_P1,   KC_P2,   KC_P3, KC_PPLS, XXXXXXX,
 //,--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------.
-    KC_LSFT, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,   KC_P0, KC_COMM,  KC_DOT, KC_PSLS, KC_PENT,
+    KC_LSFT, DEG_SYM, SUP_ONE, SUP_TWO, SUP_THR, ORD_FEM, ORD_MAS,   KC_P0, KC_COMM,  KC_DOT, KC_PSLS, KC_PENT,
 //,--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------.
-    KC_RCTL, KC_RGUI, KC_RALT, KC_NUM, _______,  KC_DEL,  KC_INS, _______, KC_HOME, KC_PGDN, KC_PGUP,  KC_END
+    KC_RCTL, KC_RGUI, KC_RALT,  KC_NUM, _______,  KC_DEL,  KC_INS, _______, KC_HOME, KC_PGDN, KC_PGUP,  KC_END
 //`--------+--------+--------+--------+--------+-----------------+--------+--------+--------+--------+--------'
 ),
 
 
 // Adjust (Lower + Raise)
 // ,-----------------------------------------------------------------------------------.
-// |      |      |      |      |      |      |      |      |      |      |      | RESET|
+// |      |   ¹  |   ²  |   ³  |      |      |      |      |      |      |   °  | RESET|
 // |------+------+------+------+------+------+------+------+------+------+------+------|
-// |      |      |      |      |      |      |      |      |      |      |      |      |
+// |      |      |      |      |      |      |      |      |      |   º  |PrtScr|      |
 // |------+------+------+------+------+-------------+------+------+------+------+------|
-// |      |      |      |      |      |      |      |      |      |      |      |      |
+// |      |   ª  |      |      |      |      |      |      |      |      |      |      |
 // |------+------+------+------+------+------|------+------+------+------+------+------|
 // |      |      |      |      |      |      |      |      |      |      |      |      |
 // |------+------+------+------+------+------+------+------+------+------+------+------|
-// |      |      |      |      |      |      |      |      |      |      |      |      |
+// |      |      |      |      |      |      |      |      |  Mute| VolUp| VolDn|      |
 // `-----------------------------------------------------------------------------------'
 
 [_ADJUST] = LAYOUT(
 //,--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------.
-    XXXXXXX, UC(UNO), UC(DUE), UC(TRE), XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, UC(DEG), QK_BOOT,
+    XXXXXXX, SUP_ONE, SUP_TWO, SUP_THR, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, DEG_SYM, QK_BOOT,
 //,--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------.
-    XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, UC(MOR), XXXXXXX, XXXXXXX,
+    XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, ORD_MAS, KC_PRINT_SCREEN, XXXXXXX,
 //,--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------.
-    XXXXXXX, UC(FOR), XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
+    XXXXXXX, ORD_FEM, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
 //,--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------.
-    XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,  XXXXXXX, XXXXXXX, XXXXXXX,
+    XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
 //,--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------.
-    XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, _______,  ALT_F4, XXXXXXX, _______, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX
+    XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, _______,  ALT_F4, XXXXXXX, _______, KC_MUTE, KC_VOLD, KC_VOLU, XXXXXXX
 //`--------+--------+--------+--------+--------+-----------------+--------+--------+--------+--------+--------'
 )
 
@@ -261,6 +264,73 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
           }
           return false;
           break;
+        
+        // Unicode symbols using Alt+Numpad codes
+        case DEG_SYM:  // ° Degree symbol (Alt+0176)
+          if (record->event.pressed) {
+            register_code(KC_LALT);
+            tap_code(KC_KP_0);
+            tap_code(KC_KP_1);
+            tap_code(KC_KP_7);
+            tap_code(KC_KP_6);
+            unregister_code(KC_LALT);
+          }
+          return false;
+          
+        case SUP_ONE:  // ¹ Superscript 1 (Alt+0185)
+          if (record->event.pressed) {
+            register_code(KC_LALT);
+            tap_code(KC_KP_0);
+            tap_code(KC_KP_1);
+            tap_code(KC_KP_8);
+            tap_code(KC_KP_5);
+            unregister_code(KC_LALT);
+          }
+          return false;
+          
+        case SUP_TWO:  // ² Superscript 2 (Alt+0178)
+          if (record->event.pressed) {
+            register_code(KC_LALT);
+            tap_code(KC_KP_0);
+            tap_code(KC_KP_1);
+            tap_code(KC_KP_7);
+            tap_code(KC_KP_8);
+            unregister_code(KC_LALT);
+          }
+          return false;
+          
+        case SUP_THR:  // ³ Superscript 3 (Alt+0179)
+          if (record->event.pressed) {
+            register_code(KC_LALT);
+            tap_code(KC_KP_0);
+            tap_code(KC_KP_1);
+            tap_code(KC_KP_7);
+            tap_code(KC_KP_9);
+            unregister_code(KC_LALT);
+          }
+          return false;
+          
+        case ORD_MAS:  // º Masculine ordinal (Alt+0186)
+          if (record->event.pressed) {
+            register_code(KC_LALT);
+            tap_code(KC_KP_0);
+            tap_code(KC_KP_1);
+            tap_code(KC_KP_8);
+            tap_code(KC_KP_6);
+            unregister_code(KC_LALT);
+          }
+          return false;
+          
+        case ORD_FEM:  // ª Feminine ordinal (Alt+0170)
+          if (record->event.pressed) {
+            register_code(KC_LALT);
+            tap_code(KC_KP_0);
+            tap_code(KC_KP_1);
+            tap_code(KC_KP_7);
+            tap_code(KC_KP_0);
+            unregister_code(KC_LALT);
+          }
+          return false;
       }
     return true;
 };
