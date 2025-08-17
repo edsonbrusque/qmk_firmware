@@ -90,6 +90,11 @@ Common feature toggles:
 ### brusque/bortho512
 A 5x12 ortholinear keyboard (60 keys) using Arduino Pro Micro (ATmega32U4).
 
+**Hardware Details:**
+- Matrix: 5 rows × 12 columns = 17 pins used
+- Pin constraints: Pro Micro has ~18 exposed GPIO pins
+- Available for expansion: 1 pin (currently used by beeper)
+
 **Key Features:**
 - TapToggle layers with audio feedback for lock/unlock
 - Audio feedback on pin B5 (speaker/buzzer)
@@ -102,10 +107,33 @@ A 5x12 ortholinear keyboard (60 keys) using Arduino Pro Micro (ATmega32U4).
 - Moved USB descriptors and matrix config to info.json
 - Fixed keycode compatibility issues (KC_SFTENT → RSFT_T, KC_NLCK → KC_NUM)
 - Added layer lock/unlock audio feedback for TapToggle
+- Implemented Unicode symbols via Alt+Numpad macros (Windows-compatible, no WinCompose needed)
+- Added media controls (Volume Up/Down/Mute, Print Screen) to Adjust layer
 
-**Known Issues/Plans:**
-- RX/TX LEDs (B0/D5) will be replaced with I2C OLED display
-- Future expansion to 6x12 layout using current audio pin (B5)
+**Layer Design:**
+- LOWER and RAISE layers are intentionally symmetrical (F-keys left, numpad right)
+- RAISE adds navigation keys (Home/End/PgUp/PgDn)
+- ADJUST layer (LOWER+RAISE) contains system controls and Unicode symbols
+- Unicode symbols also accessible from LOWER/RAISE layers for convenience
+
+**Audio Features:**
+- Startup sound on power-on
+- Layer lock/unlock sounds for TapToggle (LOWER layer)
+- Adjust layer activation sound
+
+**LED Features:**
+- RX LED (B0): Shows LOWER layer lock status (on when locked via TapToggle)
+- TX LED (D5): Shows Num Lock status (on when Num Lock is OFF - warning indicator)
+
+**Future Plans:**
+- **OLED Display**: Replace RX/TX LEDs (B0/D5) with I2C OLED for layer status, WPM, and lock states
+- **6x12 Expansion**: Use unused beeper pin for 6th row (72 keys total, 6 rows + 12 columns = 18 pins)
+- **Potential Features**: RGB underglow, rotary encoder support
+- **Custom PCB**: Future consideration with integrated ATmega32U4 to eliminate pin limitations
+
+**Current Status:**
+- Firmware at 76% capacity (6854 bytes free) - optimized for future OLED implementation
+- All major issues resolved: compilation, LED behavior, Unicode support, audio feedback
 
 **Build Command:**
 ```bash

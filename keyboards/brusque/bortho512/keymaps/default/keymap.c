@@ -178,19 +178,6 @@ float tone_adjust[][2] = {
   {NOTE_C7, 20}
 };
 
-// Caps Lock sounds
-float tone_caps_on[][2] = {
-  {NOTE_D5, 10},
-  {NOTE_E5, 10},
-  {NOTE_F5, 10}
-};
-
-float tone_caps_off[][2] = {
-  {NOTE_F5, 10},
-  {NOTE_E5, 10},
-  {NOTE_D5, 10}
-};
-
 // Keep these for potential use
 float tone_qwerty[][2] = SONG(QWERTY_SOUND);
 float music_scale[][2] = SONG(MUSIC_SCALE_SOUND);
@@ -201,25 +188,26 @@ void persistent_default_layer_set(uint16_t default_layer) {
   default_layer_set(default_layer);
 }
 
+// Global variable to track LOWER lock state for LED
+static bool lower_locked = false;
+
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
-  // Handle TapToggle layer lock sounds
-  #ifdef AUDIO_ENABLE
-  static bool lower_locked = false;
-  
-  // Check if LOWER layer got locked/unlocked via TapToggle
-  if (keycode == XLOWER) {
-    if (record->event.pressed && record->tap.count == TAPPING_TOGGLE) {
-      // Layer is being locked/unlocked
-      if (!lower_locked) {
-        PLAY_SONG(tone_lower_locked);
-        lower_locked = true;
-      } else {
-        PLAY_SONG(tone_lower_unlocked);
-        lower_locked = false;
-      }
+  // Handle TapToggle layer lock sounds and LED
+  if (keycode == XLOWER && record->event.pressed && record->tap.count == TAPPING_TOGGLE) {
+    // Layer is being locked/unlocked
+    lower_locked = !lower_locked;
+    
+    // Update RX LED to show lock status
+    writePin(B0, !lower_locked);  // LED on when locked
+    
+    #ifdef AUDIO_ENABLE
+    if (lower_locked) {
+      PLAY_SONG(tone_lower_locked);
+    } else {
+      PLAY_SONG(tone_lower_unlocked);
     }
+    #endif
   }
-  #endif
   
   switch (keycode) {
         case QWERTY:
@@ -368,13 +356,10 @@ void music_scale_user(void)
 #endif
 
 
-// Use RX/TX LEDs for layer indication instead of lock states
-// This avoids conflicts with USB communication
+// Use RX LED for Lower lock status, TX LED for Num Lock status
 layer_state_t layer_state_set_user(layer_state_t state) {
-    // Turn on LED for Lower layer
-    writePin(B0, !(state & (1<<_LOWER)));
-    // Turn on LED for Raise layer  
-    writePin(D5, !(state & (1<<_RAISE)));
+    // RX LED (B0) is now handled in process_record_user for LOWER lock status
+    // TX LED (D5) is handled in led_update_user for Num Lock
     
     // Only play sound for ADJUST layer (when both are held)
     #ifdef AUDIO_ENABLE
@@ -400,21 +385,11 @@ void keyboard_post_init_user(void) {
     writePin(D5, true);
 }
 
-// Handle Caps Lock audio feedback
+// Handle Num Lock LED status (reverse logic)
 bool led_update_user(led_t led_state) {
-    #ifdef AUDIO_ENABLE
-    static bool caps_state = false;
-    if (led_state.caps_lock != caps_state) {
-        caps_state = led_state.caps_lock;
-        // Add a small delay to ensure audio is ready
-        _delay_ms(10);
-        if (caps_state) {
-            PLAY_SONG(tone_caps_on);
-        } else {
-            PLAY_SONG(tone_caps_off);
-        }
-    }
-    #endif
+    // Use TX LED (D5) to show Num Lock status (LED on when Num Lock is OFF)
+    writePin(D5, led_state.num_lock);  // LED on when Num Lock is off
+    
     return true;
 }
 
