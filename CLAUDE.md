@@ -111,18 +111,20 @@ A 5x12 ortholinear keyboard (60 keys) using Arduino Pro Micro (ATmega32U4).
 - Added media controls (Volume Up/Down/Mute, Print Screen) to Adjust layer
 
 **Layer Design:**
-- LOWER and RAISE layers are intentionally symmetrical (F-keys left, numpad right)
-- RAISE adds navigation keys (Home/End/PgUp/PgDn)
-- ADJUST layer (LOWER+RAISE) contains system controls and Unicode symbols
-- Unicode symbols also accessible from LOWER/RAISE layers for convenience
+- Single FN layer (F-keys left, numpad right, nav keys bottom-right)
+- Both thumb keys are TT(_FN) — either hand can hold or tap-toggle lock
+- F1-F16 on left side (F1-F4, F5-F8, F9-F12, F13-F16 in rows)
+- Numpad on right side with standard operator layout (/ * - + top to bottom)
+- Navigation keys (Home/PgDn/PgUp/End) on bottom-right
+- ADJUST layer activated by holding both FN keys simultaneously
+- ADJUST contains: Unicode symbols, QK_BOOT, media controls (volume + playback), PrtScr, Caps Lock, Scroll Lock
 
 **Audio Features:**
 - Startup sound on power-on
-- Layer lock/unlock sounds for TapToggle (LOWER layer)
-- Adjust layer activation sound
+- FN layer lock/unlock sounds for TapToggle
 
 **LED Features:**
-- RX LED (B0): Shows LOWER layer lock status (on when locked via TapToggle)
+- RX LED (B0): Shows FN layer lock status (on when locked via TapToggle)
 - TX LED (D5): Shows Num Lock status (on when Num Lock is OFF - warning indicator)
 
 **Future Plans:**
@@ -132,7 +134,7 @@ A 5x12 ortholinear keyboard (60 keys) using Arduino Pro Micro (ATmega32U4).
 - **Custom PCB**: Future consideration with integrated ATmega32U4 to eliminate pin limitations
 
 **Current Status:**
-- Firmware at 76% capacity (6854 bytes free) - optimized for future OLED implementation
+- Firmware at 75% capacity (7158 bytes free) - optimized for future OLED implementation
 - All major issues resolved: compilation, LED behavior, Unicode support, audio feedback
 
 **Build Command:**

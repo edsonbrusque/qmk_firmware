@@ -1,32 +1,22 @@
 #include QMK_KEYBOARD_H
 
-// Each layer gets a name for readability, which is then used in the keymap matrix below.
-// The underscores don't mean anything - you can have a layer called STUFF or any other name.
-// Layer names don't all need to be of the same length, obviously, and you can also skip them
-// entirely and just use numbers.
 #define _QWERTY 0
-#define _LOWER 1
-#define _RAISE 2
-#define _ADJUST 3
+#define _FN 1
+#define _ADJUST 2
 
 enum custom_keycodes {
   QWERTY = SAFE_RANGE,
-  LOWER,
-  RAISE,
-  ADJUST,
   // Unicode symbols via Alt+Numpad
   DEG_SYM,  // ° Degree symbol
   SUP_ONE,  // ¹ Superscript 1
-  SUP_TWO,  // ² Superscript 2  
+  SUP_TWO,  // ² Superscript 2
   SUP_THR,  // ³ Superscript 3
   ORD_MAS,  // º Masculine ordinal
   ORD_FEM   // ª Feminine ordinal
 };
 
-#define XLOWER TT(_LOWER)
-#define XRAISE TT(_RAISE)
+#define XFN TT(_FN)
 #define ALT_F4 LALT(KC_F4)
-#define XTAB LT(_RAISE, KC_TAB)
 #define XSHIFT OSM(MOD_LSFT)
 #define XENTER RSFT_T(KC_ENT)  // Right Shift when held, Enter when tapped
 #define XESC MT(MOD_LSFT, KC_ESC)
@@ -49,7 +39,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 // |------+------+------+------+------+------|------+------+------+------+------+------|
 // | Shift|   Z  |   X  |   C  |   V  |   B  |   N  |   M  |   ,  |   .  |   /  |SftEnt|
 // |------+------+------+------+------+------+------+------+------+------+------+------|
-// | Ctrl |  GUI |  Alt |   \  | LOWER| Bksp | Space| RAISE| Left | Down |  Up  | Right|
+// | Ctrl |  GUI |  Alt |   \  |  FN  | Bksp | Space|  FN  | Left | Down |  Up  | Right|
 // `-----------------------------------------------------------------------------------'
 
   [_QWERTY] = LAYOUT(
@@ -62,81 +52,61 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 //|--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------|
      XSHIFT,    KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,    KC_N,    KC_M, KC_COMM,  KC_DOT, KC_SLSH,  XENTER,
 //|--------+--------+--------+--------+--------+-----------------+--------+--------+--------+--------+--------|
-    KC_LCTL, KC_LGUI, KC_LALT, KC_BSLS,  XLOWER, KC_BSPC,  KC_SPC,   RAISE, KC_LEFT, KC_DOWN,   KC_UP, KC_RGHT
+    KC_LCTL, KC_LGUI, KC_LALT, KC_BSLS,     XFN, KC_BSPC,  KC_SPC,     XFN, KC_LEFT, KC_DOWN,   KC_UP, KC_RGHT
 //`--------+--------+--------+--------+--------+-----------------+--------+--------+--------+--------+--------'
 ),
 
-// Lower
+// FN
 // ,-----------------------------------------------------------------------------------.
-// |  Esc |  F1  |  F2  |  F3  |  F4  |   [  |   ]  |   7  |   8  |   9  |   *  |   (  |
+// |  Esc |  F1  |  F2  |  F3  |  F4  |   [  |   ]  |   7  |   8  |   9  |   /  | Bksp |
 // |------+------+------+------+------+------+------+------+------+------+------+------|
-// |  Tab |  F5  |  F6  |  F7  |  F8  |   {  |   }  |   4  |   5  |   6  |   -  |   )  |
+// |  Tab |  F5  |  F6  |  F7  |  F8  |   {  |   }  |   4  |   5  |   6  |   *  |   =  |
 // |------+------+------+------+------+-------------+------+------+------+------+------|
-// | Close|  F9  |  F10 |  F11 |  F12 |      |      |   1  |   2  |   3  |   +  | Enter|
+// | Close|  F9  |  F10 |  F11 |  F12 |      |      |   1  |   2  |   3  |   -  |      |
 // |------+------+------+------+------+------|------+------+------+------+------+------|
-// | Shift|   °  |   ¹  |   ²  |   ³  |   º  |   ª  |   0  |   ,  |   .  |   /  |   =  |
+// | Shift|  F13 |  F14 |  F15 |  F16 |      |      |   0  |   ,  |   .  |   +  |PEnter|
 // |------+------+------+------+------+------+------+------+------+------+------+------|
-// | RCtrl| RGUI | RAlt | Nlock| LOWER|  Del |  Ins | RAISE| Left | Down |  Up  | Right|
+// | RCtrl| RGUI | RAlt | Nlock|  FN  |  Del |  Ins |  FN  | Home | PgDn | PgUp |  End |
 // `-----------------------------------------------------------------------------------'
-// 
-// Unicode symbols - using Alt+Numpad method
-// These will be handled as macros in process_record_user
 
-
-[_LOWER] = LAYOUT(
+[_FN] = LAYOUT(
 //,--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------.
-     KC_ESC,   KC_F1,   KC_F2,   KC_F3,   KC_F4, KC_LBRC, KC_RBRC,   KC_P7,   KC_P8,   KC_P9, KC_PAST, KC_BSPC,
+     KC_ESC,   KC_F1,   KC_F2,   KC_F3,   KC_F4, KC_LBRC, KC_RBRC,   KC_P7,   KC_P8,   KC_P9, KC_PSLS, KC_BSPC,
 //,--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------.
-     KC_TAB,   KC_F5,   KC_F6,   KC_F7,   KC_F8, KC_LCBR, KC_RCBR,   KC_P4,   KC_P5,   KC_P6, KC_PMNS,  KC_EQL,
+     KC_TAB,   KC_F5,   KC_F6,   KC_F7,   KC_F8, KC_LCBR, KC_RCBR,   KC_P4,   KC_P5,   KC_P6, KC_PAST,  KC_EQL,
 //,--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------.
-     ALT_F4,   KC_F9,  KC_F10,  KC_F11,  KC_F12, XXXXXXX, XXXXXXX,   KC_P1,   KC_P2,   KC_P3, KC_PPLS, XXXXXXX,
+     ALT_F4,   KC_F9,  KC_F10,  KC_F11,  KC_F12, XXXXXXX, XXXXXXX,   KC_P1,   KC_P2,   KC_P3, KC_PMNS, XXXXXXX,
 //,--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------.
-    KC_LSFT, DEG_SYM, SUP_ONE, SUP_TWO, SUP_THR, ORD_FEM, ORD_MAS,   KC_P0, KC_COMM,  KC_DOT, KC_PSLS, KC_PENT,
-//,--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------.
-    KC_RCTL, KC_RGUI, KC_RALT,  KC_NUM, _______,  KC_DEL,  KC_INS, _______, KC_LEFT, KC_DOWN,   KC_UP, KC_RGHT 
-//`--------+--------+--------+--------+--------+-----------------+--------+--------+--------+--------+--------'
-),
-
-
-[_RAISE] = LAYOUT(
-//,--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------.
-     KC_ESC,   KC_F1,   KC_F2,   KC_F3,   KC_F4, KC_LBRC, KC_RBRC,   KC_P7,   KC_P8,   KC_P9, KC_PAST, KC_BSPC,
-//,--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------.
-     KC_TAB,   KC_F5,   KC_F6,   KC_F7,   KC_F8, KC_LCBR, KC_RCBR,   KC_P4,   KC_P5,   KC_P6, KC_PMNS,  KC_EQL,
-//,--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------.
-     ALT_F4,   KC_F9,  KC_F10,  KC_F11,  KC_F12, XXXXXXX, XXXXXXX,   KC_P1,   KC_P2,   KC_P3, KC_PPLS, XXXXXXX,
-//,--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------.
-    KC_LSFT, DEG_SYM, SUP_ONE, SUP_TWO, SUP_THR, ORD_FEM, ORD_MAS,   KC_P0, KC_COMM,  KC_DOT, KC_PSLS, KC_PENT,
+    KC_LSFT,  KC_F13,  KC_F14,  KC_F15,  KC_F16, XXXXXXX, XXXXXXX,   KC_P0, KC_PCMM, KC_PDOT, KC_PPLS, KC_PENT,
 //,--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------.
     KC_RCTL, KC_RGUI, KC_RALT,  KC_NUM, _______,  KC_DEL,  KC_INS, _______, KC_HOME, KC_PGDN, KC_PGUP,  KC_END
 //`--------+--------+--------+--------+--------+-----------------+--------+--------+--------+--------+--------'
 ),
 
-
-// Adjust (Lower + Raise)
+// Adjust (both FN keys held)
 // ,-----------------------------------------------------------------------------------.
 // |      |   ¹  |   ²  |   ³  |      |      |      |      |      |      |   °  | RESET|
 // |------+------+------+------+------+------+------+------+------+------+------+------|
-// |      |      |      |      |      |      |      |      |      |   º  |PrtScr|      |
+// |      |      |      |      |      |      |      |      |      |   º  | PrtSc|      |
 // |------+------+------+------+------+-------------+------+------+------+------+------|
-// |      |   ª  |      |      |      |      |      |      |      |      |      |      |
+// |      |   ª  | ScrLk|      |      |      |      |      |      |      |      |      |
 // |------+------+------+------+------+------|------+------+------+------+------+------|
-// |      |      |      |      |      |      |      |      |      |      |      |      |
+// |      |      |      | Caps |      |      |      |      |  Stop|  Prev|  Next| Play |
 // |------+------+------+------+------+------+------+------+------+------+------+------|
-// |      |      |      |      |      |      |      |      |  Mute| VolUp| VolDn|      |
+// |      |      |      |      |      |      |      |      |  Mute| VolDn| VolUp|      |
 // `-----------------------------------------------------------------------------------'
 
 [_ADJUST] = LAYOUT(
 //,--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------.
     XXXXXXX, SUP_ONE, SUP_TWO, SUP_THR, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, DEG_SYM, QK_BOOT,
 //,--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------.
-    XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, ORD_MAS, KC_PRINT_SCREEN, XXXXXXX,
+    XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, ORD_MAS, KC_PSCR, XXXXXXX,
 //,--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------.
-    XXXXXXX, ORD_FEM, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
+    XXXXXXX, ORD_FEM, KC_SCRL, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
 //,--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------.
-    XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
+    XXXXXXX, XXXXXXX, XXXXXXX, KC_CAPS, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, KC_MSTP, KC_MPRV, KC_MNXT, KC_MPLY,
 //,--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------.
-    XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, _______,  ALT_F4, XXXXXXX, _______, KC_MUTE, KC_VOLD, KC_VOLU, XXXXXXX
+    XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, _______, XXXXXXX, XXXXXXX, _______, KC_MUTE, KC_VOLD, KC_VOLU, XXXXXXX
 //`--------+--------+--------+--------+--------+-----------------+--------+--------+--------+--------+--------'
 )
 
@@ -156,26 +126,18 @@ float tone_startup[][2] = {
 float tone_goodbye[][2] = SONG(GOODBYE_SOUND);
 
 // Layer LOCKED sounds (for TapToggle)
-float tone_lower_locked[][2] = {
+float tone_fn_locked[][2] = {
   {NOTE_C5, 15},
   {NOTE_E5, 15},
   {NOTE_G5, 15},
   {NOTE_C6, 30}  // Higher ending note for "locked"
 };
 
-float tone_lower_unlocked[][2] = {
+float tone_fn_unlocked[][2] = {
   {NOTE_C6, 15},
   {NOTE_G5, 15},
   {NOTE_E5, 15},
   {NOTE_C5, 30}  // Lower ending note for "unlocked"
-};
-
-// Keep adjust sound for when both are held
-float tone_adjust[][2] = {
-  {NOTE_C6, 10},
-  {NOTE_E6, 10},
-  {NOTE_G6, 10},
-  {NOTE_C7, 20}
 };
 
 // Keep these for potential use
@@ -188,27 +150,40 @@ void persistent_default_layer_set(uint16_t default_layer) {
   default_layer_set(default_layer);
 }
 
-// Global variable to track LOWER lock state for LED
-static bool lower_locked = false;
+// Global variable to track FN lock state for LED
+static bool fn_locked = false;
+// Track how many FN keys are held for ADJUST activation
+static uint8_t fn_keys_held = 0;
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
   // Handle TapToggle layer lock sounds and LED
-  if (keycode == XLOWER && record->event.pressed && record->tap.count == TAPPING_TOGGLE) {
-    // Layer is being locked/unlocked
-    lower_locked = !lower_locked;
-    
-    // Update RX LED to show lock status
-    writePin(B0, !lower_locked);  // LED on when locked
-    
-    #ifdef AUDIO_ENABLE
-    if (lower_locked) {
-      PLAY_SONG(tone_lower_locked);
+  if (keycode == XFN) {
+    if (record->event.pressed) {
+      fn_keys_held++;
+      if (fn_keys_held >= 2) {
+        layer_on(_ADJUST);
+      }
     } else {
-      PLAY_SONG(tone_lower_unlocked);
+      if (fn_keys_held > 0) fn_keys_held--;
+      layer_off(_ADJUST);
     }
-    #endif
+
+    if (record->event.pressed && record->tap.count == TAPPING_TOGGLE) {
+      fn_locked = !fn_locked;
+
+      // Update RX LED to show lock status
+      writePin(B0, !fn_locked);  // LED on when locked
+
+      #ifdef AUDIO_ENABLE
+      if (fn_locked) {
+        PLAY_SONG(tone_fn_locked);
+      } else {
+        PLAY_SONG(tone_fn_unlocked);
+      }
+      #endif
+    }
   }
-  
+
   switch (keycode) {
         case QWERTY:
           if (record->event.pressed) {
@@ -219,40 +194,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
           }
           return false;
           break;
-        case LOWER:
-          if (record->event.pressed) {
-            // No sound for manual LOWER press - only for TapToggle
-            layer_on(_LOWER);
-            update_tri_layer(_LOWER, _RAISE, _ADJUST);
-          } else {
-            layer_off(_LOWER);
-            update_tri_layer(_LOWER, _RAISE, _ADJUST);
-          }
-          return false;
-          break;
-        case RAISE:
-          if (record->event.pressed) {
-            // No sound for manual RAISE press - only for TapToggle
-            layer_on(_RAISE);
-            update_tri_layer(_LOWER, _RAISE, _ADJUST);
-          } else {
-            layer_off(_RAISE);
-            update_tri_layer(_LOWER, _RAISE, _ADJUST);
-          }
-          return false;
-          break;
-        case ADJUST:
-          if (record->event.pressed) {
-            register_code(KC_RSFT);
-            #ifdef BACKLIGHT_ENABLE
-              backlight_step();
-            #endif
-          } else {
-            unregister_code(KC_RSFT);
-          }
-          return false;
-          break;
-        
+
         // Unicode symbols using Alt+Numpad codes
         case DEG_SYM:  // ° Degree symbol (Alt+0176)
           if (record->event.pressed) {
@@ -264,7 +206,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
             unregister_code(KC_LALT);
           }
           return false;
-          
+
         case SUP_ONE:  // ¹ Superscript 1 (Alt+0185)
           if (record->event.pressed) {
             register_code(KC_LALT);
@@ -275,7 +217,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
             unregister_code(KC_LALT);
           }
           return false;
-          
+
         case SUP_TWO:  // ² Superscript 2 (Alt+0178)
           if (record->event.pressed) {
             register_code(KC_LALT);
@@ -286,7 +228,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
             unregister_code(KC_LALT);
           }
           return false;
-          
+
         case SUP_THR:  // ³ Superscript 3 (Alt+0179)
           if (record->event.pressed) {
             register_code(KC_LALT);
@@ -297,7 +239,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
             unregister_code(KC_LALT);
           }
           return false;
-          
+
         case ORD_MAS:  // º Masculine ordinal (Alt+0186)
           if (record->event.pressed) {
             register_code(KC_LALT);
@@ -308,7 +250,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
             unregister_code(KC_LALT);
           }
           return false;
-          
+
         case ORD_FEM:  // ª Feminine ordinal (Alt+0170)
           if (record->event.pressed) {
             register_code(KC_LALT);
@@ -356,22 +298,8 @@ void music_scale_user(void)
 #endif
 
 
-// Use RX LED for Lower lock status, TX LED for Num Lock status
+// Use RX LED for FN lock status, TX LED for Num Lock status
 layer_state_t layer_state_set_user(layer_state_t state) {
-    // RX LED (B0) is now handled in process_record_user for LOWER lock status
-    // TX LED (D5) is handled in led_update_user for Num Lock
-    
-    // Only play sound for ADJUST layer (when both are held)
-    #ifdef AUDIO_ENABLE
-    static bool adjust_played = false;
-    if ((state & (1<<_ADJUST)) && !adjust_played) {
-        PLAY_SONG(tone_adjust);
-        adjust_played = true;
-    } else if (!(state & (1<<_ADJUST))) {
-        adjust_played = false;
-    }
-    #endif
-    
     return state;
 }
 
@@ -389,7 +317,6 @@ void keyboard_post_init_user(void) {
 bool led_update_user(led_t led_state) {
     // Use TX LED (D5) to show Num Lock status (LED on when Num Lock is OFF)
     writePin(D5, led_state.num_lock);  // LED on when Num Lock is off
-    
+
     return true;
 }
-
