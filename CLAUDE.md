@@ -90,6 +90,8 @@ Common feature toggles:
 ### brusque/bortho512
 A 5x12 ortholinear keyboard (60 keys) using Arduino Pro Micro (ATmega32U4).
 
+Project docs (root): [CHANGELOG.md](CHANGELOG.md), [TODO.md](TODO.md), [DONE.md](DONE.md); README is the keyboard's own [readme.md](keyboards/brusque/bortho512/readme.md) — the root `readme.md` is upstream QMK's.
+
 **Hardware Details:**
 - Matrix: 5 rows × 12 columns = 17 pins used
 - Pin constraints: Pro Micro has ~18 exposed GPIO pins
@@ -98,8 +100,8 @@ A 5x12 ortholinear keyboard (60 keys) using Arduino Pro Micro (ATmega32U4).
 **Key Features:**
 - TapToggle layers with audio feedback for lock/unlock
 - Audio feedback on pin B5 (speaker/buzzer)
-- Layer indication via RX/TX LEDs (B0/D5) - planned for OLED upgrade
-- Unicode support for Windows
+- Status via RX/TX LEDs (B0/D5): FN lock, Num Lock, MIDI mode - planned for OLED upgrade
+- Unicode symbols on Windows via Alt+Numpad macros (`UNICODE_ENABLE` is off)
 
 **Recent Updates (2024):**
 - Migrated from deprecated QMK features to modern standards
@@ -117,15 +119,23 @@ A 5x12 ortholinear keyboard (60 keys) using Arduino Pro Micro (ATmega32U4).
 - Numpad on right side with standard operator layout (/ * - + top to bottom)
 - Navigation keys (Home/PgDn/PgUp/End) on bottom-right
 - ADJUST layer activated by holding both FN keys simultaneously
-- ADJUST contains: Unicode symbols, QK_BOOT, media controls (volume + playback), PrtScr, Caps Lock, Scroll Lock
+- ADJUST contains: Unicode symbols, QK_BOOT, media controls (volume + playback), PrtScr, Caps Lock, Scroll Lock, MIDI toggle (bottom-right)
+- MIDI layer: all 60 keys are chromatic notes, C3 top-left to B7 bottom-right (`MIDI_ADVANCED` is required — the `MI_*` note keycodes do nothing without it). Exit by holding bottom-row E7+G7+B7 (keycodes `MI_E4`/`MI_G4`/`MI_B4` — QMK's keycode octave numbers are not note names; both thumb-key positions + bottom-right); the chord is hand-rolled in `midi_exit_chord_complete()` because QMK Combos measured ~2 KB and would delay notes
 
 **Audio Features:**
 - Startup sound on power-on
 - FN layer lock/unlock sounds for TapToggle
+- MIDI layer enter/exit arpeggios
 
 **LED Features:**
 - RX LED (B0): Shows FN layer lock status (on when locked via TapToggle)
 - TX LED (D5): Shows Num Lock status (on when Num Lock is OFF - warning indicator)
+- Both blink (~2 Hz) while the MIDI layer is on
+- LEDs are active-low; `housekeeping_task_user` is their only writer, recomputing both from state every loop — don't write the pins anywhere else
+
+**Debugging from WSL:**
+- `qmk flash` / `qmk console` can't reach the board (WSL has no USB). Flash with QMK Toolbox's `%LOCALAPPDATA%\QMK\Toolbox\avrdude.exe` via interop: Caterina bootloader, `-p atmega32u4 -c avr109 -P COMx`, the COM port appears only for ~8 s after reset. For console output, build with `CONSOLE_ENABLE = yes` and read the HID console (usage page 0xFF31) from Windows Python with `hidapi`
+- Numpad typing nothing while Num Lock is on, yet navigating with it off, is Windows Mouse Keys, not the firmware
 
 **Future Plans:**
 - **OLED Display**: Replace RX/TX LEDs (B0/D5) with I2C OLED for layer status, WPM, and lock states
@@ -134,7 +144,7 @@ A 5x12 ortholinear keyboard (60 keys) using Arduino Pro Micro (ATmega32U4).
 - **Custom PCB**: Future consideration with integrated ATmega32U4 to eliminate pin limitations
 
 **Current Status:**
-- Firmware at 75% capacity (7158 bytes free) - optimized for future OLED implementation
+- Firmware at 89% capacity (25722/28672, 2950 bytes free, measured 2026-12-07); MIDI support costs ~3.9 KB of that. `-e LTO_ENABLE=yes` frees more if needed
 - All major issues resolved: compilation, LED behavior, Unicode support, audio feedback
 
 **Build Command:**
