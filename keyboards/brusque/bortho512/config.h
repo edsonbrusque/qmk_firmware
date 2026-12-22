@@ -24,6 +24,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #define MATRIX_COLS 12
 
 #define TAPPING_TOGGLE 2
+#define TAPPING_TERM_PER_KEY  /* Shorter hold time for the mouse button keys, see get_tapping_term() */
 
 #define ONESHOT_TAP_TOGGLE 2  /* Tapping this number of times holds the key until tapped once again. */
 #define ONESHOT_TIMEOUT 5000  /* Time (in ms) before the one shot key is released */
@@ -40,7 +41,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 // #define BACKLIGHT_LEVELS 3
 
 /* Debounce reduces chatter (unintended double-presses) - set 0 if debouncing is not needed */
-#define DEBOUNCE 15
+#define DEBOUNCE 5
 
 /* This board has anti-ghosting diodes */
 // #define MATRIX_HAS_GHOST

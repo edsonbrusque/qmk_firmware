@@ -113,6 +113,7 @@ Project docs (root): [CHANGELOG.md](CHANGELOG.md), [TODO.md](TODO.md), [DONE.md]
 - Added media controls (Volume Up/Down/Mute, Print Screen) to Adjust layer
 
 **Layer Design:**
+- Base-layer 1/2/3 are mouse buttons (left/middle/right) when held; tune with `MOUSE_HOLD_TERM`. `set_mouse_button()` sends its own mouse report, so don't enable `MOUSEKEY_ENABLE` beside it: Mouse Keys keeps a separate button state and the two would overwrite each other
 - Single FN layer (F-keys left, numpad right, nav keys bottom-right)
 - Both thumb keys are TT(_FN) — either hand can hold or tap-toggle lock
 - F1-F16 on left side (F1-F4, F5-F8, F9-F12, F13-F16 in rows)
@@ -138,14 +139,13 @@ Project docs (root): [CHANGELOG.md](CHANGELOG.md), [TODO.md](TODO.md), [DONE.md]
 - Numpad typing nothing while Num Lock is on, yet navigating with it off, is Windows Mouse Keys, not the firmware
 
 **Future Plans:**
-- **OLED Display**: Replace RX/TX LEDs (B0/D5) with I2C OLED for layer status, WPM, and lock states
-- **6x12 Expansion**: Use unused beeper pin for 6th row (72 keys total, 6 rows + 12 columns = 18 pins)
+- **OLED Display**: Replace RX/TX LEDs (B0/D5) with I2C OLED for layer status, WPM, and lock states. I2C needs D0/D1, now a column and a row, so those two must be rewired to B0/D5
+- **6x12 Expansion**: Use the beeper pin for a 6th row, giving up audio (72 keys total, 6 rows + 12 columns = 18 pins)
 - **Potential Features**: RGB underglow, rotary encoder support
 - **Custom PCB**: Future consideration with integrated ATmega32U4 to eliminate pin limitations
 
 **Current Status:**
-- Firmware at 89% capacity (25722/28672, 2950 bytes free, measured 2026-12-07); MIDI support costs ~3.9 KB of that. `-e LTO_ENABLE=yes` frees more if needed
-- All major issues resolved: compilation, LED behavior, Unicode support, audio feedback
+- Firmware at 90% capacity (26086/28672, 2586 bytes free, measured 2026-12-22); MIDI support costs ~3.9 KB of that. `-e LTO_ENABLE=yes` frees more if needed
 
 **Build Command:**
 ```bash

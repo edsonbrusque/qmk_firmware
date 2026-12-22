@@ -3,6 +3,7 @@
 #
 BOOTMAGIC_ENABLE = yes      # Virtual DIP switch configuration
 MOUSEKEY_ENABLE = no        # Mouse keys
+MOUSE_ENABLE = yes          # USB mouse report only, for the hold-1/2/3 mouse buttons
 EXTRAKEY_ENABLE = yes       # Audio control and System control (needed for volume keys)
 CONSOLE_ENABLE = no         # Console for debug (disabled to save ~3-4KB)
 COMMAND_ENABLE = no         # Commands for debug and configuration (disabled to save ~2KB)

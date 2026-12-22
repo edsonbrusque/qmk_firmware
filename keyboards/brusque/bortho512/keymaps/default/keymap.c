@@ -22,6 +22,13 @@ enum custom_keycodes {
 #define XENTER RSFT_T(KC_ENT)  // Right Shift when held, Enter when tapped
 #define XESC MT(MOD_LSFT, KC_ESC)
 
+// Digit when tapped, mouse button while held (pan/orbit in design software).
+// LT(0, ...) only borrows QMK's tap-hold timing: process_record_user replaces its hold action.
+#define ONE_LMB LT(0, KC_1)
+#define TWO_MMB LT(0, KC_2)
+#define THR_RMB LT(0, KC_3)
+#define MOUSE_HOLD_TERM 150  // ms before a held digit becomes a mouse button
+
 // Forward declare startup_user for AUDIO_ENABLE
 #ifdef AUDIO_ENABLE
 void startup_user(void);
@@ -30,7 +37,7 @@ void startup_user(void);
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
-// Qwerty
+// Qwerty (hold 1/2/3 for left/middle/right mouse button)
 // ,-----------------------------------------------------------------------------------.
 // |  Esc |   1  |   2  |   3  |   4  |   5  |   6  |   7  |   8  |   9  |   0  |   -  |
 // |------+------+------+------+------+------+------+------+------+------+------+------|
@@ -45,7 +52,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
   [_QWERTY] = LAYOUT(
 //,--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------.
-       XESC,    KC_1,    KC_2,    KC_3,    KC_4,    KC_5,    KC_6,    KC_7,    KC_8,    KC_9,    KC_0, KC_MINS,
+       XESC, ONE_LMB, TWO_MMB, THR_RMB,    KC_4,    KC_5,    KC_6,    KC_7,    KC_8,    KC_9,    KC_0, KC_MINS,
 //|--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------|
      KC_TAB,    KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,    KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,  KC_EQL,
 //|--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------|
@@ -246,7 +253,47 @@ static bool midi_exit_chord_complete(uint16_t keycode, bool pressed) {
   return false;
 }
 
+// Mouse button a tap-hold digit acts as while held, or 0 for any other key.
+// HID button order is left, right, middle.
+static uint8_t mouse_hold_button(uint16_t keycode) {
+  switch (keycode) {
+    case ONE_LMB: {
+      return MOUSE_BTN1;
+    }
+    case TWO_MMB: {
+      return MOUSE_BTN3;
+    }
+    case THR_RMB: {
+      return MOUSE_BTN2;
+    }
+    default: {
+      return 0;
+    }
+  }
+}
+
+// Sends the report directly: MOUSEKEY_ENABLE would add ~1.4 KB of cursor/wheel code
+static void set_mouse_button(uint8_t button, bool pressed) {
+  static report_mouse_t report = {0};
+  if (pressed) {
+    report.buttons |= button;
+  } else {
+    report.buttons &= ~button;
+  }
+  host_mouse_send(&report);
+}
+
+uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
+  return mouse_hold_button(keycode) ? MOUSE_HOLD_TERM : TAPPING_TERM;
+}
+
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
+  uint8_t mouse_button = mouse_hold_button(keycode);
+  if (mouse_button && record->tap.count == 0) {
+    set_mouse_button(mouse_button, record->event.pressed);
+    return false;  // Held: skip the LT layer action
+  }
+
   if (layer_state_is(_MIDI) && midi_exit_chord_complete(keycode, record->event.pressed)) {
     layer_off(_MIDI);
     return false;  // Swallow the chord's last note
